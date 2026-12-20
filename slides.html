@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><title>Velocity Motors: финал</title>
+<style>
+.who + h2 { margin-top: 0; }
+@font-face { font-family: "Unbounded"; font-weight: 200 900; src: url("../public/fonts/unbounded-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Unbounded"; font-weight: 200 900; src: url("../public/fonts/unbounded-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; src: url("../public/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; src: url("../public/fonts/manrope-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Manrope", sans-serif; color: #ECEFF4; background: #10141A; }
+.slide { width: 1280px; height: 720px; padding: 64px 80px; background: #10141A; page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.slide:last-child { page-break-after: auto; }
+.slide::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: repeating-linear-gradient(90deg, #2B3440 0, #2B3440 28px, transparent 28px, transparent 52px); }
+h1, h2 { font-family: "Unbounded", sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+h1 { font-size: 64px; margin-bottom: 24px; }
+h2 { font-size: 40px; margin-bottom: 32px; }
+p, li { font-size: 24px; line-height: 1.5; color: #9BA6B5; }
+b { color: #ECEFF4; }
+.accent { color: #6EA2FF; }
+.logo { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 20px; letter-spacing: .04em; margin-bottom: auto; }
+.logo span { color: #6EA2FF; }
+.meter { height: 14px; width: 560px; margin-top: 36px; background: linear-gradient(90deg, rgba(255,255,255,.09) 10%, #2F6FEB 10%, #2F6FEB 80%, rgba(255,255,255,.09) 80%); -webkit-mask: repeating-linear-gradient(90deg, #000 0, #000 calc(10% - 4px), transparent calc(10% - 4px), transparent 10%); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.box { background: #171C24; border: 1px solid #2B3440; border-radius: 6px; padding: 24px 28px; }
+.box h3 { font-size: 22px; margin-bottom: 12px; }
+.box li, .box p { font-size: 19px; }
+ul { list-style: none; }
+.box li { padding: 5px 0; border-top: 1px solid #2B3440; display: flex; justify-content: space-between; gap: 16px; }
+.box li:first-of-type { border-top: 0; }
+.box li span:last-child { color: #ECEFF4; font-weight: 700; text-align: right; }
+ol.steps { list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; display: flex; gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid #2B3440; color: #ECEFF4; }
+ol.steps li::before { content: counter(s); flex: none; width: 40px; height: 40px; border: 1px solid #2F6FEB; border-radius: 50%; display: inline-grid; place-items: center; color: #6EA2FF; font-family: "Unbounded"; font-size: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 21px; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #2B3440; color: #9BA6B5; }
+th { color: #ECEFF4; }
+td:first-child, td:nth-child(2) { color: #ECEFF4; }
+code { font-family: Consolas, monospace; color: #6EA2FF; }
+.who { position: absolute; top: 72px; right: 80px; font-size: 18px; color: #9BA6B5; }
+.who b { color: #6EA2FF; }
+.note { margin-top: auto; font-size: 18px; }
+</style></head><body>
+
+<section class="slide">
+  <div class="logo">VELOCITY <span>MOTORS</span></div>
+  <h1>Сайт автосалона<br>электромобилей</h1>
+  <p style="max-width: 760px">Каталог из базы данных, заявка на тест-драйв и админ-страница. Для тех, кто выбирает электромобиль в Алматы и хочет быстро записаться на тест-драйв.</p>
+  <div class="meter"></div>
+  <p class="note">Команда: Таңатаров Нұрдәулет, Золотухин Даниил, Айбеков Атай</p>
+</section>
+
+<section class="slide">
+  <h2>Живая демонстрация</h2>
+  <ol class="steps">
+    <li>Каталог: карточки загружаются из базы данных</li>
+    <li>Форма заявки: сначала с ошибкой, потом правильно</li>
+    <li>Админ-страница: новая заявка появилась в списке</li>
+    <li>Админ-страница: добавляем карточку машины</li>
+    <li>Каталог: новая карточка на сайте</li>
+  </ol>
+  <p class="note">Данные сохраняются в PostgreSQL и остаются после перезапуска сервера.</p>
+</section>
+
+<section class="slide">
+  <h2>Две таблицы</h2>
+  <div class="cols">
+    <div class="box"><h3 class="accent">cars: карточки</h3>
+      <ul><li><span>id</span><span>SERIAL, PRIMARY KEY</span></li><li><span>name, type</span><span>VARCHAR(100), NOT NULL</span></li><li><span>category</span><span>VARCHAR(30), CHECK</span></li><li><span>range_km, power_hp, price</span><span>INTEGER, CHECK &gt; 0</span></li><li><span>accel</span><span>NUMERIC(4,2), CHECK &gt; 0</span></li><li><span>image</span><span>VARCHAR(255)</span></li></ul></div>
+    <div class="box"><h3 class="accent">requests: заявки</h3>
+      <ul><li><span>id</span><span>SERIAL, PRIMARY KEY</span></li><li><span>name, phone, model</span><span>VARCHAR, NOT NULL</span></li><li><span>test_drive_date</span><span>DATE, NOT NULL</span></li><li><span>message</span><span>TEXT</span></li><li><span>created_at</span><span>TIMESTAMP, DEFAULT NOW()</span></li></ul></div>
+  </div>
+  <p class="note">Запросы с данными посетителя: только через <code>$1, $2, ...</code>. Пароль базы лежит в <code>.env</code>, а не на GitHub.</p>
+</section>
+
+<section class="slide">
+  <h2>Пять маршрутов сервера</h2>
+  <table>
+    <tr><th>Метод</th><th>Маршрут</th><th>Что делает</th><th>Ответ</th></tr>
+    <tr><td>GET</td><td><code>/api/cars</code></td><td>все карточки</td><td>200 + массив</td></tr>
+    <tr><td>POST</td><td><code>/api/cars</code></td><td>добавляет карточку</td><td>201 / 400</td></tr>
+    <tr><td>DELETE</td><td><code>/api/cars/:id</code></td><td>удаляет карточку</td><td>204 / 404</td></tr>
+    <tr><td>POST</td><td><code>/api/requests</code></td><td>сохраняет заявку</td><td>201 / 400</td></tr>
+    <tr><td>GET</td><td><code>/api/requests</code></td><td>все заявки</td><td>200 + массив</td></tr>
+  </table>
+  <p class="note">Каждый POST проверяет данные ещё раз на сервере: ошибка приходит как <code>{ "error": "Name is required" }</code> со статусом 400.</p>
+</section>
+
+<section class="slide">
+  <h2>Что исправили и улучшили</h2>
+  <div class="cols">
+    <div class="box"><h3 class="accent">Исправления по фидбэку</h3>
+      <ul><li><span>alt у картинок</span><span>описания</span></li><li><span>Таблица</span><span>thead, scope</span></li><li><span>Форма</span><span>проверка модели</span></li><li><span>Меню</span><span>aria, Esc</span></li><li><span>data.js</span><span>заменён на fetch</span></li></ul></div>
+    <div class="box"><h3 class="accent">Новый дизайн</h3>
+      <ul><li><span>Шрифты</span><span>Unbounded + Manrope</span></li><li><span>Цвета</span><span>графит и синий</span></li><li><span>Шкала заряда</span><span>запас хода на карточках</span></li><li><span>Темы</span><span>тёмная и светлая</span></li><li><span>Доступность</span><span>фокус, alt, aria</span></li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Что было сложнее всего</h2>
+  <p style="max-width: 1000px">Сложнее всего было перейти с массива в <code>data.js</code> на загрузку карточек с сервера через <code>fetch</code> и <code>async/await</code> и показать загрузку и ошибку. Мы научились подключать PostgreSQL к Express, защищать запросы плейсхолдерами <code>$1</code>, хранить пароль в <code>.env</code> и проверять данные и в браузере, и на сервере.</p>
+  <p class="note">Спасибо! Вопросы?</p>
+</section>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "name": "velocity-motors",
+  "version": "1.0.0",
+  "description": "Velocity Motors: сайт автосалона электромобилей (Node.js + Express + PostgreSQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:setup": "node scripts/setup-db.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
