@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ-панель - Velocity Motors</title>
+<meta name="description" content="Админ-панель Velocity Motors.">
+<meta name="robots" content="noindex">
+
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme-init.js"></script>
+<script src="js/common.js" defer></script>
+<script src="js/admin.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Velocity Motors, на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>VELOCITY<span>MOTORS</span></a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <ul>
+        <li><a href="index.html">О наших авто</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="about.html">О компании</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <span class="fav-badge" title="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="visually-hidden">Избранное:</span><span id="fav-count">0</span></span>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="section">
+  <div class="container">
+    <div class="admin-head">
+      <div>
+        <h1>Админ-панель</h1>
+        <p class="muted">Заявки посетителей и управление карточками каталога.</p>
+      </div>
+      <a class="btn btn-ghost" href="catalog.html">Открыть каталог</a>
+    </div>
+
+    <section class="admin-block" aria-labelledby="requests-title">
+      <div class="admin-block-head">
+        <h2 id="requests-title">Заявки посетителей</h2>
+        <button class="btn btn-ghost" type="button" id="refresh-requests">Обновить</button>
+      </div>
+      <p class="muted" id="requests-status" role="status">Загрузка…</p>
+      <div class="table-wrap hidden" id="requests-wrap">
+        <table>
+          <caption class="visually-hidden">Заявки на тест-драйв</caption>
+          <thead>
+            <tr><th scope="col">Получена</th><th scope="col">Имя</th><th scope="col">Телефон</th><th scope="col">Модель</th><th scope="col">Дата тест-драйва</th><th scope="col">Комментарий</th></tr>
+          </thead>
+          <tbody id="requests-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="admin-cols">
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Добавить автомобиль</h2>
+        <p class="muted">Карточка сразу появится в каталоге.</p>
+        <form id="car-form" novalidate>
+          <div class="field">
+            <label for="car-name">Название</label>
+            <input id="car-name" type="text" maxlength="100" placeholder="Zeekr 007 GT" aria-describedby="car-name-error">
+            <span class="error" id="car-name-error"></span>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="car-category">Категория</label>
+              <select id="car-category">
+                <option value="Седан">Седан</option>
+                <option value="SUV">SUV</option>
+                <option value="Спорткар">Спорткар</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="car-type">Тип кузова / класс</label>
+              <input id="car-type" type="text" maxlength="100" placeholder="Бизнес-седан" aria-describedby="car-type-error">
+              <span class="error" id="car-type-error"></span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="car-range">Запас хода, км</label>
+              <input id="car-range" type="number" inputmode="numeric" min="1" placeholder="700" aria-describedby="car-range-error">
+              <span class="error" id="car-range-error"></span>
+            </div>
+            <div class="field">
+              <label for="car-accel">Разгон 0–100, с</label>
+              <input id="car-accel" type="number" inputmode="decimal" min="0.1" step="0.01" placeholder="3.8" aria-describedby="car-accel-error">
+              <span class="error" id="car-accel-error"></span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="car-power">Мощность, л.с.</label>
+              <input id="car-power" type="number" inputmode="numeric" min="1" placeholder="544" aria-describedby="car-power-error">
+              <span class="error" id="car-power-error"></span>
+            </div>
+            <div class="field">
+              <label for="car-price">Цена, ₸</label>
+              <input id="car-price" type="number" inputmode="numeric" min="1" placeholder="29900000" aria-describedby="car-price-error">
+              <span class="error" id="car-price-error"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="car-image">Фото (необязательно)</label>
+            <input id="car-image" type="text" maxlength="160" placeholder="images/zeekr.webp" aria-describedby="car-image-error">
+            <span class="hint">Путь к файлу в папке images. Если пусто, будет заглушка.</span>
+            <span class="error" id="car-image-error"></span>
+          </div>
+          <p class="notice success hidden" id="car-success" role="status"></p>
+          <p class="notice failure hidden" id="car-failure" role="alert"></p>
+          <button class="btn" type="submit" id="car-submit">Добавить в каталог</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="cars-title">
+        <h2 id="cars-title">Автомобили в каталоге</h2>
+        <p class="muted" id="cars-status" role="status">Загрузка…</p>
+        <ul class="car-list" id="car-list"></ul>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <a class="logo" href="index.html" aria-label="Velocity Motors, на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>VELOCITY<span>MOTORS</span></a>
+        <p class="muted">Официальный импортёр технологичных авто.</p>
+      </div>
+      <div>
+        <h4>Страницы</h4>
+        <ul>
+          <li><a href="index.html">О наших авто</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li>г. Алматы, пр. Аль-Фараби, 110</li>
+          <li><a href="tel:+77270000000">+7 (727) 000-00-00</a></li>
+          <li><a href="mailto:info@velocity-motors.kz">info@velocity-motors.kz</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Velocity Motors. Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>

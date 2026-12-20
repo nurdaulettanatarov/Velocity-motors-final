@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог - Velocity Motors</title>
+<meta name="description" content="Каталог электромобилей и гибридов Velocity Motors: поиск, фильтр по категории и сортировка.">
+
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme-init.js"></script>
+<script src="js/common.js" defer></script>
+<script src="js/catalog.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Velocity Motors, на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>VELOCITY<span>MOTORS</span></a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <ul>
+        <li><a href="index.html">О наших авто</a></li>
+        <li><a href="catalog.html" class="active" aria-current="page">Каталог</a></li>
+        <li><a href="about.html">О компании</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <span class="fav-badge" title="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="visually-hidden">Избранное:</span><span id="fav-count">0</span></span>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1>Каталог автомобилей</h1>
+      <p>Реальные топовые электромобили и гибриды в наличии.</p>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search" class="search-input" placeholder="Поиск по названию..." aria-label="Поиск по названию" autocomplete="off">
+      <select id="sort" class="sort-select" aria-label="Сортировка">
+        <option value="default">Сортировка: по умолчанию</option>
+        <option value="price-asc">Цена: по возрастанию</option>
+        <option value="price-desc">Цена: по убыванию</option>
+        <option value="name-asc">Название: A–Z</option>
+        <option value="name-desc">Название: Z–A</option>
+      </select>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Категория">
+      <button class="chip active" type="button" data-category="all">Все</button>
+      <button class="chip" type="button" data-category="Седан">Седан</button>
+      <button class="chip" type="button" data-category="SUV">SUV</button>
+      <button class="chip" type="button" data-category="Спорткар">Спорткар</button>
+    </div>
+    <p class="result-count" id="result-count" role="status" aria-live="polite">Загрузка…</p>
+
+    <div class="cars-grid" id="cars-grid" aria-busy="true"></div>
+    <p class="empty-message hidden" id="empty-message">Ничего не найдено. Попробуйте изменить поиск или фильтр.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Сравнение комплектаций</h2>
+      <p>На примере Xiaomi SU7.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Xiaomi SU7: три комплектации</caption>
+        <thead>
+          <tr><th scope="col">Параметр</th><th scope="col">Standard</th><th scope="col">Pro</th><th scope="col" class="is-featured">Max</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Привод</th><td>Задний (RWD)</td><td>Задний (RWD)</td><td class="is-featured">Полный (AWD)</td></tr>
+          <tr><th scope="row">Мощность</th><td>299 л.с.</td><td>299 л.с.</td><td class="is-featured">673 л.с.</td></tr>
+          <tr><th scope="row">Запас хода</th><td>700 км</td><td>830 км</td><td class="is-featured">800 км</td></tr>
+          <tr><th scope="row">Разгон 0-100 км/ч</th><td>5.28 с</td><td>5.7 с</td><td class="is-featured">2.78 с</td></tr>
+          <tr><th scope="row">Автопилот</th><td>Xiaomi Pilot Pro</td><td>Xiaomi Pilot Max</td><td class="is-featured">Xiaomi Pilot Max (Lidar)</td></tr>
+          <tr><th scope="row">Цена</th><td class="price-cell">18 500 000 ₸</td><td class="price-cell">21 200 000 ₸</td><td class="price-cell is-featured">24 800 000 ₸</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <a class="logo" href="index.html" aria-label="Velocity Motors, на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>VELOCITY<span>MOTORS</span></a>
+        <p class="muted">Официальный импортёр технологичных авто.</p>
+      </div>
+      <div>
+        <h4>Страницы</h4>
+        <ul>
+          <li><a href="index.html">О наших авто</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li>г. Алматы, пр. Аль-Фараби, 110</li>
+          <li><a href="tel:+77270000000">+7 (727) 000-00-00</a></li>
+          <li><a href="mailto:info@velocity-motors.kz">info@velocity-motors.kz</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Velocity Motors. Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О наших авто - Velocity Motors</title>
+<meta name="description" content="Velocity Motors: электромобили мирового уровня, автопилот, быстрая зарядка и тест-драйв в день обращения.">
+
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme-init.js"></script>
+<script src="js/common.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Velocity Motors, на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>VELOCITY<span>MOTORS</span></a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <ul>
+        <li><a href="index.html" class="active" aria-current="page">О наших авто</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="about.html">О компании</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <span class="fav-badge" title="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="visually-hidden">Избранное:</span><span id="fav-count">0</span></span>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Электромобили мирового уровня</h1>
+      <p class="lead">Velocity Motors: инновационный автопилот, запас хода до 700 км и тест-драйв флагманов в день обращения.</p>
+      <div class="hero-actions">
+        <a class="btn" href="catalog.html">Перейти в каталог</a>
+        <a class="btn btn-ghost" href="about.html#request">Записаться на тест-драйв</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="images/img1.jpg" alt="Электромобиль Velocity Motors">
+      <div class="hud hud-2"><b>700 км</b>запас хода</div>
+      <div class="hud hud-1"><b>45 минут</b>персональный тест-драйв</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Автопилот и технологии</h2>
+      <p>Что умеют представленные у нас автомобили.</p>
+    </div>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Интеллектуальный автопилот</h3>
+        <p>Современные лидары, камеры 360° и радары удерживают авто в полосе, адаптируют скорость в потоке и самостоятельно паркуют автомобиль.</p>
+        <dl class="facts">
+          <div><dt>Обзор камер</dt><dd>360°</dd></div>
+          <div><dt>Типы датчиков</dt><dd>3</dd></div>
+        </dl>
+      </div>
+      <div class="feature-pic">
+        <img src="images/img3.jpg" alt="Автопилот электромобиля">
+      </div>
+    </article>
+
+    <article class="feature reverse">
+      <div class="feature-text">
+        <h3>Ультрабыстрая зарядка 800V</h3>
+        <p>Зарядка аккумулятора от 10% до 80% всего за 18–22 минуты на мощных станциях постоянного тока DC.</p>
+        <div class="meter-track" role="img" aria-label="Зарядка от 10% до 80% за 18–22 минуты">
+          <div class="meter"></div>
+          <div class="meter-marks"><span class="mark-from">10%</span><span class="mark-to">80%</span></div>
+        </div>
+        <dl class="facts">
+          <div><dt>С 10% до 80%</dt><dd>18–22 мин</dd></div>
+          <div><dt>Напряжение</dt><dd>800V</dd></div>
+        </dl>
+      </div>
+      <div class="feature-pic">
+        <img src="images/img4.jpg" alt="Зарядка электромобиля на станции постоянного тока">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Как записаться на тест-драйв</h2>
+      <p>Три простых шага к первому выезду.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <h3>Выберите авто</h3>
+        <p class="muted">Изучите характеристики седанов, кроссоверов или спорткаров в нашем каталоге.</p>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <h3>Оставьте заявку</h3>
+        <p class="muted">Заполните форму на странице «О компании». Менеджер свяжется с вами за 15 минут.</p>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <h3>Приезжайте в салон</h3>
+        <p class="muted">Возьмите водительское удостоверение. Персональный тест-драйв длится 45 минут.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Готовы сесть за руль?</h2>
+        <p>Оставьте заявку, и менеджер перезвонит в течение 15 минут.</p>
+      </div>
+      <a class="btn" href="about.html#request">Оставить заявку</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <a class="logo" href="index.html" aria-label="Velocity Motors, на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>VELOCITY<span>MOTORS</span></a>
+        <p class="muted">Официальный импортёр технологичных авто.</p>
+      </div>
+      <div>
+        <h4>Страницы</h4>
+        <ul>
+          <li><a href="index.html">О наших авто</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li>г. Алматы, пр. Аль-Фараби, 110</li>
+          <li><a href="tel:+77270000000">+7 (727) 000-00-00</a></li>
+          <li><a href="mailto:info@velocity-motors.kz">info@velocity-motors.kz</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Velocity Motors. Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>

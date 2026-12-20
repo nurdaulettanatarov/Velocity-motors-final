@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О компании - Velocity Motors</title>
+<meta name="description" content="О компании Velocity Motors и форма заявки на тест-драйв.">
+
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme-init.js"></script>
+<script src="js/common.js" defer></script>
+<script src="js/about.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Velocity Motors, на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>VELOCITY<span>MOTORS</span></a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <ul>
+        <li><a href="index.html">О наших авто</a></li>
+        <li><a href="catalog.html">Каталог</a></li>
+        <li><a href="about.html" class="active" aria-current="page">О компании</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <span class="fav-badge" title="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="visually-hidden">Избранное:</span><span id="fav-count">0</span></span>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1>О компании</h1>
+      <p>Поставляем инновационный автотранспорт в Казахстан с 2018 года.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">5 000+</div><p>довольных клиентов</p></div>
+      <div class="stat"><div class="stat-num">8 лет</div><p>на рынке КЗ</p></div>
+      <div class="stat"><div class="stat-num">12</div><p>сервисных центров</p></div>
+      <div class="stat"><div class="stat-num">99%</div><p>положительных отзывов</p></div>
+    </div>
+    <h2 class="partners-title">Технологии наших партнёров</h2>
+    <div class="partners">
+      <div class="partner">CATL Batteries</div>
+      <div class="partner">NVIDIA Drive</div>
+      <div class="partner">BOSCH Auto</div>
+      <div class="partner">Qualcomm Snapdragon</div>
+      <div class="partner">Brembo Brakes</div>
+      <div class="partner">Michelin Pilot</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="request">
+  <div class="container two-cols">
+    <form class="panel" id="request-form" action="#" method="post" novalidate>
+      <h2>Заявка на тест-драйв / бронь</h2>
+      <p class="muted">Заполните форму, и мы перезвоним вам в течение 15 минут.</p>
+      <div class="row">
+        <div class="field">
+          <label for="name">Ваше имя</label>
+          <input id="name" name="name" type="text" placeholder="Арман" autocomplete="name" aria-describedby="name-error">
+          <span class="error" id="name-error"></span>
+        </div>
+        <div class="field">
+          <label for="phone">Номер телефона</label>
+          <input id="phone" name="phone" type="tel" placeholder="+7 (777) 000-00-00" autocomplete="tel" aria-describedby="phone-error">
+          <span class="error" id="phone-error"></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="model">Интересующая модель</label>
+          <select id="model" name="model" aria-describedby="model-error">
+            <option value="">Загрузка моделей…</option>
+          </select>
+          <span class="error" id="model-error"></span>
+        </div>
+        <div class="field">
+          <label for="date">Дата тест-драйва</label>
+          <input id="date" name="date" type="date" aria-describedby="date-error">
+          <span class="error" id="date-error"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="msg">Комментарий или пожелания</label>
+        <textarea id="msg" name="message" placeholder="Например, удобное время..."></textarea>
+      </div>
+      <p class="notice success hidden" id="form-success" role="status">Спасибо! Заявка отправлена, мы перезвоним вам в течение 15 минут.</p>
+      <p class="notice failure hidden" id="form-failure" role="alert"></p>
+      <button class="btn" id="submit-btn" type="submit">Отправить заявку</button>
+    </form>
+
+    <div class="panel contacts">
+      <h2>Контакты дилера</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Адрес</b>г. Алматы, пр. Аль-Фараби, 110</div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div><b>Телефон</b><a href="tel:+77270000000">+7 (727) 000-00-00</a></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg><div><b>Почта</b><a href="mailto:info@velocity-motors.kz">info@velocity-motors.kz</a></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Время работы</b>Ежедневно с 09:00 до 20:00</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <a class="logo" href="index.html" aria-label="Velocity Motors, на главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>VELOCITY<span>MOTORS</span></a>
+        <p class="muted">Официальный импортёр технологичных авто.</p>
+      </div>
+      <div>
+        <h4>Страницы</h4>
+        <ul>
+          <li><a href="index.html">О наших авто</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О компании</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li>г. Алматы, пр. Аль-Фараби, 110</li>
+          <li><a href="tel:+77270000000">+7 (727) 000-00-00</a></li>
+          <li><a href="mailto:info@velocity-motors.kz">info@velocity-motors.kz</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Velocity Motors. Все права защищены.</p>
+  </div>
+</footer>
+
+</body>
+</html>
